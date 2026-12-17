@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SporTrack - Dashboard multisport</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="home">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html#dashboard" class="logo"><span class="logo-icon">⌁</span> <span class="logo-text">SporTrack</span></a>
+      <p class="menu-label">WORKSPACE</p>
+      <nav class="menu" aria-label="Sezioni dell'applicazione">
+        <a class="menu-link active" data-section="dashboard" href="#dashboard" aria-label="Dashboard" title="Dashboard"><span>▣</span> <span class="nav-text">Dashboard</span></a>
+        <a class="menu-link" href="corsa.html" aria-label="Corsa" title="Corsa"><span>♧</span> <span class="nav-text">Corsa</span></a>
+        <a class="menu-link" href="palestra.html" aria-label="Palestra" title="Palestra"><span>✚</span> <span class="nav-text">Palestra</span></a>
+        <a class="menu-link" data-section="escursioni" href="#escursioni" aria-label="Escursioni" title="Escursioni"><span>△</span> <span class="nav-text">Escursioni</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile"><span class="avatar">MR</span><div><strong>Mario Rossi</strong><small>Profilo utente</small></div></div>
+        <small class="side-note">Università di Pisa</small>
+      </div>
+    </aside>
+
+    <button id="nav-backdrop" class="nav-backdrop" type="button" aria-label="Chiudi il menu di navigazione" tabindex="-1"></button>
+    <div class="content">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="mobile-toggle" id="menu-button" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+          <span id="breadcrumb">SPORTRACK / DASHBOARD</span>
+        </div>
+        <div class="top-profile"><span class="avatar">MR</span><strong>Mario Rossi</strong></div>
+      </header>
+
+      <main>
+        <!-- PAGINA 1: HOMEPAGE -->
+        <section class="page visible" id="dashboard">
+          <div class="page-heading"><h1>Buongiorno, Mario 👋</h1><p>Una panoramica chiara di tutti i tuoi allenamenti.</p></div>
+          <section class="hero">
+            <div><span class="overline">LA TUA SETTIMANA</span><h2>Continua a muoverti, un passo alla volta.</h2><p>3 discipline monitorate · Attività e progressi in un unico posto.</p></div>
+            <a class="button button-white" href="palestra.html">＋ Registra allenamento</a>
+          </section>
+
+          <div class="statistics" id="dashboard-metrics">
+            <article class="card metric-card"><div class="metric-title">ATTIVITÀ <span class="metric-dot blue"></span></div><strong id="total-activities">05</strong><small>questa settimana</small></article>
+            <article class="card metric-card"><div class="metric-title">TEMPO TOTALE <span class="metric-dot purple"></span></div><strong>6 h 40</strong><small>dato dimostrativo</small></article>
+            <article class="card metric-card"><div class="metric-title">DISTANZA <span class="metric-dot green"></span></div><strong>32,4 <em>km</em></strong><small>corsa ed escursioni · demo</small></article>
+            <article class="card metric-card"><div class="metric-title">CARICO SETTIMANALE <span class="metric-dot teal"></span></div><strong>246</strong><small>valore dimostrativo</small></article>
+          </div>
+
+          <button id="dashboard-details-toggle" type="button" class="details-toggle button button-outline" aria-controls="dashboard-metrics" aria-expanded="false">Mostra tutti gli indicatori</button>
+
+          <div class="dashboard-grid">
+            <article class="card card-padding">
+              <div class="card-heading"><div><h2>Andamento settimanale</h2><p>Minuti di attività per disciplina</p></div><span class="small-pill">ULTIMI 7 GIORNI</span></div>
+              <div class="legend"><span><i class="swatch blue"></i> Corsa</span><span><i class="swatch purple"></i> Palestra</span><span><i class="swatch green"></i> Outdoor</span></div>
+              <!-- Grafico dell'andamento settimanale nella dashboard -->
+              <div class="bar-chart" aria-label="Grafico dimostrativo delle attività settimanali">
+                <div class="bar-day"><div class="bars"><i class="bar run h40"></i><i class="bar gym h24"></i><i class="bar outdoor h0"></i></div><span>Lun</span></div>
+                <div class="bar-day"><div class="bars"><i class="bar run h32"></i><i class="bar gym h52"></i><i class="bar outdoor h0"></i></div><span>Mar</span></div>
+                <div class="bar-day"><div class="bars"><i class="bar run h0"></i><i class="bar gym h49"></i><i class="bar outdoor h70"></i></div><span>Mer</span></div>
+                <div class="bar-day"><div class="bars"><i class="bar run h51"></i><i class="bar gym h0"></i><i class="bar outdoor h0"></i></div><span>Gio</span></div>
+                <div class="bar-day"><div class="bars"><i class="bar run h78"></i><i class="bar gym h58"></i><i class="bar outdoor h0"></i></div><span>Ven</span></div>
+                <div class="bar-day"><div class="bars"><i class="bar run h0"></i><i class="bar gym h30"></i><i class="bar outdoor h76"></i></div><span>Sab</span></div>
+                <div class="bar-day"><div class="bars"><i class="bar run h44"></i><i class="bar gym h0"></i><i class="bar outdoor h23"></i></div><span>Dom</span></div>
+              </div>
+            </article>
+
+            <article class="card card-padding">
+              <div class="card-heading"><h2>Attività recenti</h2><span class="small-pill">MULTISPORT</span></div>
+              <div id="activities-list" class="activity-list">
+                <a href="corsa.html" class="activity"><span class="activity-circle blue-bg">♧</span><span><strong>Corsa del mattino</strong><small>8,42 km · 44 min</small></span><span class="activity-arrow">›</span></a>
+                <a href="palestra.html" class="activity"><span class="activity-circle purple-bg">✚</span><span><strong>Full body A</strong><small>Palestra · routine salvata</small></span><span class="activity-arrow">›</span></a>
+                <a href="#escursioni" class="activity"><span class="activity-circle green-bg">△</span><span><strong>Anello del Monte Serra</strong><small>12,1 km · percorso dimostrativo</small></span><span class="activity-arrow">›</span></a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SEZIONE ESCURSIONI -->
+        <section class="page" id="escursioni">
+          <div class="page-heading"><h1>Trova l'escursione giusta</h1><p>Confronta i percorsi prima di partire e salva l'itinerario.</p></div>
+          <form id="route-form" class="card search-form">
+            <div><label class="form-label" for="area">CERCA UNA ZONA</label><input id="area" type="text" value="Monte Serra, Toscana" required></div>
+            <div><label class="form-label" for="sport">DISCIPLINA</label><select id="sport"><option>Escursionismo</option><option>Trail running</option><option>Ciclismo</option></select></div>
+            <div><label class="form-label" for="max-time">DURATA</label><select id="max-time"><option value="0">Qualsiasi durata</option><option value="3">Fino a 3 ore</option><option value="5" selected>Fino a 5 ore</option></select></div>
+            <button class="button button-green" type="submit">⌕ Cerca itinerari</button>
+          </form>
+          <p id="route-message" class="status-note" aria-live="polite">Visualizzazione di percorsi, indicazioni GPS e profilo altimetrico. Possibilità di salvare la mappa in versione offline</p>
+          <div class="route-grid">
+            <article class="card card-padding"><div class="card-heading"><h2>Mappa e tracciato</h2><span class="small-pill">ANTEPRIMA</span></div>
+              <div class="map trail-map"><span class="map-label top-label">MONTE SERRA · TOSCANA</span>
+                <svg viewBox="0 0 580 355" role="img" aria-label="Percorso escursionistico illustrativo">
+                  <path class="water" d="M-20 260Q120 215 270 255T600 220"/>
+                  <g class="roads"><path d="M0 30H580M0 90H580M0 170H580M0 290H580M70 0V355M160 0V355M245 0V355M350 0V355M465 0V355M550 0V355"/><path d="M0 130L420 355M120 0L555 270"/></g>
+                  <polyline id="trail-line" points="64,291 91,204 190,156 241,126 310,74 384,102 442,54 489,133 433,220 338,273 250,308 140,275 64,291" fill="none" stroke="#179b81" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+                  <circle cx="64" cy="291" r="9" fill="white" stroke="#179b81" stroke-width="4"/><circle cx="442" cy="54" r="9" fill="#179b81" stroke="white" stroke-width="4"/>
+                </svg><span class="map-label bottom-label">Monti Pisani</span>
+              </div>
+            </article>
+            <article class="card card-padding"><div class="card-heading"><h2>Percorso selezionato</h2><span class="badge green-badge">FACILE / MEDIO</span></div>
+              <div class="route-name"><strong id="route-name">Anello del Monte Serra</strong><small id="route-area">Calci · Toscana</small></div>
+              <div class="route-metrics"><div><strong id="route-km">12,1 km</strong><small>DISTANZA</small></div><div><strong id="route-up">580 m</strong><small>SALITA</small></div><div><strong id="route-time">4 h 10</strong><small>DURATA</small></div></div>
+              <h3 class="graph-title">Profilo altimetrico</h3>
+              <svg class="elevation" viewBox="0 0 430 100" aria-label="Profilo altimetrico illustrativo"><path d="M4 82Q60 74 103 50T211 48T300 25T424 76" fill="none" stroke="#179b81" stroke-width="4"/><path d="M4 82Q60 74 103 50T211 48T300 25T424 76L424 99H4Z" fill="#e2f6ee"/></svg>
+              <div class="option-line"><label for="offline"><span>Disponibile offline</span></label><input id="offline" type="checkbox"></div>
+              <button class="button button-green full-button" type="button" id="save-route">▣ Salva itinerario</button>
+              <button class="button button-outline full-button" type="button" id="open-route">Apri percorso salvato</button>
+            </article>
+          </div>
+          <div class="notice green-notice">Prima di partire verifica sempre condizioni meteo, difficoltà e fonti cartografiche affidabili.</div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,513 @@
+/* ================================================================
+   SPORTRACK - STILE DEL SITO
+   Questo file gestisce SOLTANTO l'aspetto grafico delle pagine.
+   ================================================================ */
+
+/* 1. Colori, dimensioni e stile generale */
+:root {
+  --navy: #152c49;
+  --text: #1a314c;
+  --muted: #71839a;
+  --bg: #f4f6fa;
+  --white: #fff;
+  --border: #e5ebf2;
+  --blue: #338bdf;
+  --purple: #7463d8;
+  --green: #14977d;
+  --teal: #12a5b4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.5; color: var(--text); background: var(--bg); }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: 29px; letter-spacing: -.6px; margin-bottom: 5px; }
+h2 { font-size: 17px; margin-bottom: 8px; }
+h3 { font-size: 14px; }
+a { text-decoration: none; color: inherit; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled, input:disabled, select:disabled { opacity: .55; cursor: not-allowed; }
+button:focus-visible, a:focus-visible, input:focus, select:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
+small { color: var(--muted); }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 2. Struttura: menu laterale e contenuto */
+.layout { display: flex; min-height: 100vh; }
+.sidebar { position: sticky; top: 0; height: 100vh; width: 235px; min-width: 235px; padding: 25px 16px; background: var(--navy); color: var(--white); display: flex; flex-direction: column; }
+.logo { font-size: 21px; font-weight: 800; display: flex; align-items: center; gap: 12px; margin: 2px 10px 39px; }
+.logo-icon { display: grid; place-items: center; background: var(--teal); color: var(--white); border-radius: 8px; width: 33px; height: 33px; font-size: 24px; }
+.menu-label, .overline { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: #8ba8c3; }
+.menu-label { margin: 0 12px 11px; }
+.menu { display: grid; gap: 6px; }
+.menu-link { padding: 11px 14px; display: flex; align-items: center; gap: 14px; color: #b8c8db; border-radius: 9px; font-weight: 600; }
+.menu-link span { width: 18px; font-size: 17px; text-align: center; }
+.menu-link:hover, .menu-link.active { color: white; background: #2b4b6f; }
+.menu-link.active { border-left: 3px solid #13b6c7; }
+.sidebar-bottom { margin-top: auto; }
+.profile { display: flex; align-items: center; gap: 10px; padding: 13px; background: #274667; border-radius: 12px; }
+.profile strong, .top-profile strong { font-size: 12px; }
+.profile small { color: #b9c9d7; display: block; font-size: 10px; }
+.avatar { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; background: #e5dcfa; color: #6951a7; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+.sidebar .avatar { background: #426c95; color: white; }
+.side-note { display: block; font-size: 10px; padding: 12px 6px 0; color: #9bb2c8; }
+.content { flex: 1; min-width: 0; }
+.topbar { height: 65px; background: white; border-bottom: 1px solid var(--border); padding: 0 30px; display: flex; justify-content: space-between; align-items: center; }
+.top-left { display: flex; align-items: center; gap: 12px; font-size: 10px; color: #8b9caf; letter-spacing: 1.4px; font-weight: 700; }
+.top-profile { display: flex; align-items: center; gap: 10px; }
+.mobile-toggle { display: none; border: 0; background: transparent; font-size: 23px; color: var(--text); }
+main { max-width: 1500px; margin: auto; padding: 30px 28px 45px; }
+.page { display: none; }
+.page.visible { display: block; }
+.page-heading { margin-bottom: 19px; }
+.page-heading p, .intro { color: var(--muted); font-size: 12px; margin-bottom: 0; }
+.heading-with-button { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+
+/* 3. Componenti riutilizzabili */
+.card { background: var(--white); border: 1px solid #e9edf3; border-radius: 16px; box-shadow: 0 5px 20px #142c4908; }
+.card-padding { padding: 20px; }
+.card-heading { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 15px; }
+.card-heading p { color: var(--muted); font-size: 12px; margin-bottom: 0; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 10px; padding: 11px 16px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.button:hover:not(:disabled) { filter: brightness(.95); }
+.button-white { background: #fff; color: #193858; }
+.button-primary { background: var(--blue); color: white; }
+.button-green { background: var(--green); color: white; }
+.button-purple { background: var(--purple); color: white; }
+.button-outline { color: var(--text); border: 1px solid var(--border); background: white; }
+.full-button { width: 100%; margin-top: 10px; }
+.small-pill, .badge { border-radius: 30px; background: #f0f3f8; color: #6d859f; font-size: 10px; padding: 5px 9px; font-weight: 700; white-space: nowrap; }
+.purple-badge { color: #7463d8; background: #f0eafa; }
+.green-badge { color: #15856d; background: #e8f6f0; }
+.form-label { display: block; color: #637e99; font-size: 10px; font-weight: 800; letter-spacing: 1px; margin-bottom: 7px; }
+input:not([type="checkbox"]):not([type="file"]), select { width: 100%; min-width: 0; height: 40px; border-radius: 10px; padding: 8px 12px; background: #f5f7fa; border: 1px solid #e4e9f1; color: var(--text); }
+input:not([type="checkbox"]):focus, select:focus { background: white; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; }
+.green-text, .small-success { color: var(--green); }
+.small-success { font-size: 12px; margin-top: 9px; }
+.data-note { color: #8797a8; font-size: 10px; margin: 13px 0 0; }
+.status-note { padding: 9px 12px; color: #54718e; background: #eaf2fa; border-radius: 8px; font-size: 12px; margin-bottom: 18px; }
+.notice { border: 1px solid #dbe4f4; border-radius: 12px; margin-top: 18px; padding: 13px 16px; font-size: 12px; background: #eaf1fc; color: #647da0; }
+.green-notice { border-color: #d6efe4; background: #e7f7ef; color: #23816d; }
+
+/* 4. Homepage: banner, indicatori, grafici e attività */
+.hero { padding: 22px 25px; border-radius: 14px; background: linear-gradient(115deg, #1e3c5d 65%, #126d78); color: white; display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 20px; }
+.hero .overline { color: #bbdcf0; }
+.hero h2 { font-size: 22px; margin: 8px 0 5px; }
+.hero p { font-size: 12px; color: #c3d5e7; margin: 0; }
+.statistics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-bottom: 20px; }
+.metric-card { padding: 18px 18px 15px; min-height: 124px; }
+.metric-title { font-size: 10px; letter-spacing: 1px; font-weight: 800; color: #8094aa; display: flex; align-items: center; justify-content: space-between; }
+.metric-dot, .swatch { display: inline-block; width: 18px; height: 18px; border-radius: 50%; }
+.metric-dot.blue, .swatch.blue { background: var(--blue); }
+.metric-dot.purple, .swatch.purple { background: var(--purple); }
+.metric-dot.green, .swatch.green { background: var(--green); }
+.metric-dot.teal { background: var(--teal); }
+.metric-card strong { display: block; margin-top: 16px; font-size: 25px; font-weight: 800; line-height: 1.1; }
+.metric-card strong em { font-size: 13px; font-style: normal; }
+.metric-card small { display: block; font-size: 10px; margin-top: 11px; }
+.dashboard-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; }
+.legend { display: flex; gap: 18px; justify-content: flex-end; font-size: 10px; color: #6d839a; margin-bottom: 5px; }
+.legend .swatch { width: 8px; height: 8px; margin-right: 3px; }
+.bar-chart { height: 225px; margin-top: 12px; border-bottom: 1px solid #e8ecf2; display: grid; grid-template-columns: repeat(7,1fr); gap: 8px; background: repeating-linear-gradient(to top,transparent 0, transparent 54px, #eaeef3 55px); }
+.bar-day { display: flex; flex-direction: column; align-items: center; justify-content: end; gap: 7px; }
+.bar-day span { font-size: 10px; color: #7b8fa5; margin-bottom: -22px; }
+.bars { height: 190px; width: 38px; display: flex; gap: 3px; align-items: end; justify-content: center; }
+.bar { width: 10px; min-height: 0; border-radius: 3px 3px 0 0; }
+.bar.run { background: var(--blue); }.bar.gym { background: var(--purple); }.bar.outdoor { background: var(--green); }
+/* Le altezze delle barre del grafico nella homepage*/
+.bar.h0 { height: 0%; }
+.bar.h23 { height: 23%; }
+.bar.h24 { height: 24%; }
+.bar.h30 { height: 30%; }
+.bar.h32 { height: 32%; }
+.bar.h40 { height: 40%; }
+.bar.h44 { height: 44%; }
+.bar.h49 { height: 49%; }
+.bar.h51 { height: 51%; }
+.bar.h52 { height: 52%; }
+.bar.h58 { height: 58%; }
+.bar.h70 { height: 70%; }
+.bar.h76 { height: 76%; }
+.bar.h78 { height: 78%; }
+.activity-list { display: grid; }
+.activity { display: flex; gap: 12px; align-items: center; padding: 17px 0; border-bottom: 1px solid #e9edf3; }
+.activity:last-child { border-bottom: none; }
+.activity:hover { background: #fafcff; }
+.activity-circle { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: white; font-size: 18px; flex: 0 0 auto; }
+.blue-bg { background: var(--blue); }.purple-bg { background: var(--purple); }.green-bg { background: var(--green); }
+.activity strong { display: block; font-size: 12px; }
+.activity small { display: block; font-size: 11px; }
+.activity-arrow { margin-left: auto; font-size: 20px; color: #91a4ba; }
+
+/* 5. Corsa: mappe, grafico, confronto, obiettivi */
+.run-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.map { overflow: hidden; position: relative; background-color: #edf2eb; border: 1px solid #e1e9dd; border-radius: 12px; min-height: 260px; }
+.city-map { background-image: linear-gradient(28deg,#e9f2e3,#e8f0e7); }
+.trail-map { min-height: 350px; background: linear-gradient(55deg,#dcebdc,#eef1e5); }
+.map svg { width: 100%; display: block; }
+.map .roads { fill: none; stroke: white; stroke-width: 7; opacity: .95; }
+.map .roads path:nth-child(even) { stroke-width: 4; }
+.map .water { fill: none; stroke: #9edbe6; stroke-width: 15; opacity: .95; }
+.map-label { position: absolute; padding: 6px 10px; border: 1px solid #e0e6e3; border-radius: 8px; color: #598077; background: #fffffff0; font-size: 10px; z-index: 1; }
+.top-label { top: 11px; left: 11px; }.bottom-label { bottom: 10px; left: 11px; }
+.pace-chart { padding-top: 16px; }.pace-chart svg { width: 100%; display: block; }
+.chart-grid path { fill: none; stroke: #e8edf3; stroke-width: 1.5; }
+.axis-text { fill: #8da0b5; font-size: 13px; }
+.point-buttons { display: flex; gap: 7px; justify-content: center; margin-top: 10px; }
+.point-button { border: 1px solid #d8e4f0; background: white; color: var(--text); border-radius: 9px; padding: 7px 14px; }
+.point-button.selected { background: #e1f2fa; border-color: #a7ddeb; color: #13889d; }
+.compare-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; padding-top: 16px; }
+.compare-grid span { color: #7f95aa; font-size: 10px; display: block; margin-bottom: 7px; }
+.compare-grid strong { display: block; font-size: 21px; }
+.inline-form { display: flex; gap: 8px; }
+.inline-form .button { flex-shrink: 0; }
+
+/* 6. Escursioni: barra di ricerca, mappa, descrizione */
+.search-form { padding: 19px; display: grid; grid-template-columns: 1.65fr .9fr .8fr auto; gap: 11px; align-items: end; margin-bottom: 15px; }
+.route-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 15px; }
+.route-name { display: grid; padding-bottom: 13px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+.route-name strong { font-size: 15px; }.route-name small { font-size: 11px; }
+.route-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 16px 0; }
+.route-metrics div { padding: 12px 7px; text-align: center; background: #f3f6fa; border-radius: 10px; }
+.route-metrics strong { display: block; font-size: 16px; }.route-metrics small { display: block; font-size: 9px; }
+.graph-title { font-size: 11px; color: #75889e; margin: 17px 0 4px; }.elevation { width: 100%; }
+.option-line { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+/* 7. Palestra: routine, campi del form, serie e timer */
+.routine-card { padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 5px 0 18px; }
+.routine-info { display: flex; align-items: center; gap: 14px; }.routine-info h2 { margin: 1px 0; font-size: 18px; }.routine-info p { color: var(--muted); font-size: 11px; margin-bottom: 0; }
+.routine-controls { display: flex; align-items: center; gap: 8px; }.routine-controls select { min-width: 150px; }
+.gym-grid { display: grid; grid-template-columns: 1.65fr .9fr; gap: 15px; align-items: start; }.gym-side { display: grid; gap: 15px; }
+#set-form select { margin-bottom: 18px; }.set-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: start; }
+.set-grid > .button { margin-top: 17px; min-height: 40px; }.input-error { min-height: 17px; display: block; font-size: 11px; color: #c84354; padding-top: 3px; }
+.text-button { color: var(--purple); background: none; border: none; padding: 5px; font-size: 12px; font-weight: 700; }
+.table-heading { display: flex; justify-content: space-between; align-items: center; margin: 19px 0 7px; }
+.table-heading h3 { margin: 0; }.table-wrap { overflow-x: auto; }
+.sets-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 11px; white-space: nowrap; }
+.sets-table th { color: #93a1b0; font-size: 10px; padding: 10px 7px; font-weight: 700; }
+.sets-table td { padding: 11px 7px; border-bottom: 1px solid #e7ecf1; }.sets-table tr.saved-row { background: #eff9f3; }
+.sets-table .empty { text-align: center; color: #8d9cad; padding: 30px 5px; }.sets-table button { background: white; border: 1px solid #d7e3ef; border-radius: 7px; padding: 5px 8px; color: var(--blue); }
+#new-set { margin-top: 16px; }
+.timer-card { text-align: center; }.timer-card h2, .timer-card .intro { text-align: left; }
+.timer-circle { margin: 23px auto 20px; width: 151px; height: 151px; border: 9px solid #d9d0f8; border-top-color: var(--purple); border-right-color: var(--purple); border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.timer-circle strong { font-size: 32px; }.timer-circle small { font-size: 10px; }
+.timer-controls { display: flex; justify-content: center; gap: 8px; }.summary-row { display: flex; justify-content: space-between; border-bottom: 1px solid #eef1f5; padding: 15px 0; color: #70839a; font-size: 12px; }.summary-row strong { color: var(--text); }
+.save-strip { margin-top: 15px; padding: 16px 18px; border-radius: 12px; background: #eeeafe; color: #6753aa; display: flex; justify-content: space-between; align-items: center; gap: 10px; }.save-strip p { margin: 0; font-size: 11px; }.save-strip > div { display: flex; gap: 9px; }
+.final-summary { margin-top: 15px; }.final-summary p { margin: 0; }
+
+/* 8. Adattamento ai tablet e agli smartphone */
+@media (max-width: 1100px) {
+  .statistics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .dashboard-grid, .run-grid, .route-grid, .gym-grid { grid-template-columns: 1fr; }
+  .search-form { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 720px) {
+  .sidebar { position: fixed; transform: translateX(-100%); z-index: 20; transition: transform .2s; box-shadow: 7px 0 25px #0002; }
+  .sidebar.open { transform: translateX(0); }
+  .mobile-toggle { display: inline; }
+  .topbar { padding: 0 15px; }.top-profile strong { display: none; }
+  main { padding: 20px 14px 30px; }.hero { flex-direction: column; align-items: start; }
+  .hero h2 { font-size: 19px; }.statistics { gap: 9px; }.metric-card { padding: 13px; min-height: 105px; }.metric-card strong { font-size: 21px; }
+  .heading-with-button, .routine-card, .save-strip { flex-direction: column; align-items: stretch; }
+  .search-form, .set-grid { grid-template-columns: 1fr; }.set-grid > .button { margin-top: 0; }
+  .routine-controls, .save-strip > div { flex-wrap: wrap; }.save-strip .button { flex: 1; }
+  .card-padding { padding: 15px; }.compare-grid { grid-template-columns: 1fr 1fr; }
+  .inline-form { flex-direction: column; }.metric-card .metric-title { font-size: 9px; }
+}
+
+/* ================================================================
+   ESERCITAZIONE 3 / TASK 6 — RESPONSIVE DESIGN
+   Tre viewport di riferimento: desktop 1440, tablet 820, mobile 390.
+   HTA 0: navigazione; HTA 1.3: grafico e mappa; HTA 2.2: form palestra.
+   Breakpoint già previsti nell'Esercitazione 2: 1100px e 720px.
+   ================================================================ */
+
+/* Regole comuni: controllo del contenuto, focus e pannelli espandibili. */
+.nav-backdrop, .details-toggle, .collapse-toggle, .run-view-switch, .run-view-hint { display: none; }
+.nav-text, .logo-text { display: inline; }
+.collapsible-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.collapsible-heading h2, .table-heading h3 { margin: 0; }
+.table-heading h3 .small-pill { margin-left: 7px; vertical-align: middle; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.content, .page, .card, .run-grid > *, .dashboard-grid > *, .gym-grid > * { min-width: 0; }
+.page-heading h1 { overflow-wrap: anywhere; }
+.point-button, .button, .menu-link, .run-view-button { touch-action: manipulation; }
+
+/* Tablet: barra laterale a icone, contenuti riorganizzati. */
+@media (max-width: 1100px) {
+  .sidebar { width: 76px; min-width: 76px; padding: 22px 10px; }
+  .sidebar .logo { justify-content: center; margin: 4px 0 32px; }
+  .sidebar .logo-text, .sidebar .menu-label, .sidebar .menu-link .nav-text, .sidebar .profile > div, .sidebar .side-note { display: none; }
+  .sidebar .menu-link { justify-content: center; padding: 13px 9px; }
+  .sidebar .menu-link span:first-child { font-size: 23px; width: auto; }
+  .sidebar .profile { padding: 9px; justify-content: center; background: transparent; }
+  .sidebar .avatar { width: 34px; height: 34px; }
+  .topbar { padding-inline: 24px; }
+  main { padding: 26px 24px 40px; }
+  .dashboard-grid, .run-grid, .gym-grid, .route-grid { grid-template-columns: 1fr; }
+  .gym-side { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .timer-circle { width: 130px; height: 130px; margin-block: 15px; }
+  .timer-circle strong { font-size: 27px; }
+  .search-form { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .point-button { min-height: 42px; }
+}
+
+/* Smartphone: priorità al task, viste progressive e controlli touch. */
+@media (max-width: 720px) {
+  body { font-size: 14px; }
+  .sidebar { width: min(82vw, 282px); min-width: 0; padding: 25px 16px; }
+  .sidebar .logo { justify-content: flex-start; margin: 2px 10px 28px; }
+  .sidebar .logo-text, .sidebar .menu-label, .sidebar .menu-link .nav-text, .sidebar .profile > div, .sidebar .side-note { display: initial; }
+  .sidebar .menu-label { display: block; }
+  .sidebar .logo-text { font-size: 21px; }
+  .sidebar .menu-link { justify-content: flex-start; padding: 12px 14px; min-height: 47px; }
+  .sidebar .menu-link span:first-child { width: 24px; font-size: 19px; }
+  .sidebar .profile { justify-content: flex-start; padding: 13px; background: #274667; }
+  .sidebar .side-note { display: block; }
+  .nav-backdrop { display: none; position: fixed; inset: 0; z-index: 19; background: rgba(9,23,42,.47); border: 0; border-radius: 0; }
+  .sidebar.open ~ .nav-backdrop { display: block; }
+  .mobile-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
+  .topbar { height: 60px; padding: 0 12px; }
+  .top-left { gap: 4px; font-size: 10px; letter-spacing: .7px; }
+  .top-profile .avatar { width: 30px; height: 30px; }
+  main { padding: 22px 14px 35px; }
+  h1 { font-size: 25px; }
+  .heading-with-button { align-items: stretch; }
+  .heading-with-button > .button, .heading-with-button > label.button { width: 100%; }
+  .hero { padding: 19px 18px; }
+  .hero .button { width: 100%; }
+  .statistics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .metric-card { min-height: 110px; }
+  .metric-card strong { font-size: 24px; }
+
+  /* I KPI secondari restano presenti e sono apribili: HTA 0. */
+  #dashboard-metrics .metric-card:nth-child(n+3) { display: none; }
+  #dashboard-metrics.details-open .metric-card:nth-child(n+3) { display: block; }
+  .details-toggle { display: inline-flex; width: 100%; margin: -7px 0 18px; min-height: 44px; }
+  .dashboard-grid { gap: 13px; }
+  .dashboard-grid .card-heading .small-pill { display: none; }
+  .legend { gap: 10px; justify-content: flex-start; flex-wrap: wrap; }
+  .bar-chart { height: 190px; gap: 2px; background-size: auto 45px; }
+  .bars { height: 156px; width: auto; gap: 2px; }
+  .bar { width: clamp(4px, 1.85vw, 9px); }
+  .bar-day { gap: 4px; }
+  .bar-day span { font-size: 9px; margin-bottom: -18px; }
+  .activity { padding: 13px 0; }
+
+  /* Pagina Corsa: HTA 1.3 richiede selezione esplicita della vista. */
+  .run-view-switch { display: flex; padding: 5px; gap: 4px; background: #e8eff7; border-radius: 12px; margin: 6px 0 10px; }
+  .run-view-button { flex: 1; padding: 11px 9px; min-height: 44px; border: 0; background: transparent; color: var(--muted); border-radius: 9px; font-weight: 700; }
+  .run-view-button.selected { background: var(--white); color: var(--blue); box-shadow: 0 1px 5px #172e4c16; }
+  .run-view-hint { display: block; color: var(--muted); font-size: 12px; margin: 0 0 13px; }
+  .run-grid { display: block; }
+  .run-grid > .card { margin-bottom: 13px; }
+  .run-map-panel, .run-chart-panel { display: none; }
+  .run-map-panel.is-active, .run-chart-panel.is-active { display: block; }
+  .run-compare-panel { display: block; }
+  .collapse-toggle { display: inline-flex; padding: 8px 11px; min-height: 40px; white-space: nowrap; }
+  .run-comparison-content:not(.is-open) { display: none; }
+  .point-buttons { gap: 8px; }
+  .point-button { flex: 1; min-height: 44px; padding: 9px 7px; }
+  .compare-grid { gap: 7px; }
+  .compare-grid strong { font-size: 18px; }
+  .inline-form .button { min-height: 44px; }
+
+  /* Palestra: il form è prioritario; storico e riepilogo progressivi. */
+  .routine-card { gap: 14px; }
+  .routine-controls { flex-direction: column; align-items: stretch; }
+  .routine-controls select, .routine-controls button { width: 100%; min-height: 44px; }
+  .gym-grid { gap: 13px; }
+  .set-grid { grid-template-columns: 1fr; }
+  .set-grid .button { width: 100%; min-height: 48px; }
+  #set-form input, #set-form select { height: 46px; font-size: 16px; }
+  .table-heading { align-items: center; flex-wrap: wrap; gap: 8px; }
+  .table-heading h3 .small-pill { display: inline-block; }
+  .gym-history:not(.is-open), .gym-summary-content:not(.is-open) { display: none; }
+  .gym-side { grid-template-columns: 1fr; }
+  .timer-card { padding: 16px; }
+  .timer-circle { width: 126px; height: 126px; margin: 10px auto; }
+  .timer-controls .button { flex: 1; min-height: 44px; }
+  .sets-table, .sets-table tbody, .sets-table tr, .sets-table td { display: block; width: 100%; }
+  .sets-table thead { display: none; }
+  .sets-table tr.saved-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; border: 1px solid #dfe6f1; border-radius: 12px; padding: 12px; margin: 9px 0; background: #f7fafc; }
+  .sets-table tr.saved-row td { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border: 0; white-space: normal; }
+  .sets-table tr.saved-row td::before { color: var(--muted); font-weight: 600; }
+  .sets-table tr.saved-row td:nth-child(1)::before { content: 'Serie'; }
+  .sets-table tr.saved-row td:nth-child(2) { grid-column: 1 / -1; }
+  .sets-table tr.saved-row td:nth-child(2)::before { content: 'Esercizio'; }
+  .sets-table tr.saved-row td:nth-child(3)::before { content: 'Peso'; }
+  .sets-table tr.saved-row td:nth-child(4)::before { content: 'Rip.'; }
+  .sets-table tr.saved-row td:nth-child(5)::before { content: 'Stato'; }
+  .sets-table tr.saved-row td:nth-child(6) { grid-column: 1 / -1; justify-content: flex-end; }
+  .sets-table tr.saved-row td:nth-child(6) button { min-height: 42px; min-width: 100px; }
+  .sets-table tr:not(.saved-row) td { white-space: normal; }
+  #new-set { width: 100%; min-height: 44px; }
+  .save-strip { padding: 15px; }
+  .save-strip > div { display: flex; flex-direction: column; }
+  .save-strip .button { width: 100%; min-height: 44px; }
+
+  /* Escursioni: filtri e tracciato rimangono tutti accessibili. */
+  .search-form { gap: 12px; }
+  .search-form .button { min-height: 44px; }
+  .route-grid { gap: 14px; }
+  .route-metrics { gap: 6px; }
+  .route-metrics strong { font-size: 15px; }
+  .route-metrics div { padding-inline: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar { transition: none; }
+}
+
+
+/* ================================================================
+   ESERCITAZIONE 3 / TASK 7 — MULTIMODAL DESIGN (HTA 2.2)
+   Voce o input manuale su desktop, tablet e smartphone.
+   Feedback visivo sempre disponibile.
+   ================================================================ */
+.voice-panel { display: block; margin-top: 18px; padding: 17px 18px; background: #f6f3ff; border: 1px solid #e1d9f8; border-radius: 14px; }
+.voice-panel h3, .voice-panel p { margin-top: 0; }
+.voice-panel h3 { margin-bottom: 3px; font-size: 15px; }
+.voice-panel .voice-heading p { margin-bottom: 0; font-size: 12px; color: var(--muted); }
+.voice-heading { display: flex; align-items: flex-start; gap: 10px; }
+.voice-symbol { display: inline-grid; place-items: center; width: 37px; height: 37px; border-radius: 11px; background: #ece7fc; font-size: 19px; flex: none; }
+.voice-example { margin: 13px 0; color: #536983; font-size: 12px; }
+.voice-actions { display: flex; gap: 8px; }
+.voice-actions > .button { flex: 1; min-width: 0; min-height: 46px; white-space: normal; }
+.button-voice { background: #6149c3; color: white; }
+.button-voice.is-listening { background: #aa3659; }
+.voice-status { margin: 11px 0 0; padding: 10px 12px; border-radius: 9px; background: #f1f2fc; color: #4c4f8d; font-size: 12px; }
+.voice-status.is-error { background: #fff0f0; color: #a12f43; }
+.voice-status.is-success { background: #e5f5ed; color: #167553; }
+.voice-preview { background: white; border: 1px solid #d8d0f2; border-radius: 12px; padding: 13px; margin-top: 12px; }
+.voice-transcript { font-size: 12px; color: #536983; overflow-wrap: anywhere; }
+.voice-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.voice-preview-grid div { background: #f5f2fc; border-radius: 8px; padding: 10px; min-width: 0; }
+.voice-preview-grid div:first-child { grid-column: 1 / -1; }
+.voice-preview-grid dt { color: #73829a; font-size: 10px; margin-bottom: 4px; }
+.voice-preview-grid dd { font-size: 13px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.voice-confirm { width: 100%; min-height: 44px; }
+.voice-note { margin: 8px 0 0; font-size: 11px; color: #657a91; }
+.voice-feedback-option { display: flex; align-items: center; gap: 11px; margin-top: 13px; padding-top: 12px; border-top: 1px solid #dedcf2; font-size: 12px; cursor: pointer; }
+.voice-feedback-option input { flex: none; accent-color: #7463d8; }
+.voice-privacy { margin: 11px 0 0; color: #73829a; font-size: 11px; }
+@media (max-width: 720px) {
+  .voice-panel { display: block; margin-top: 18px; background: #f6f3ff; border: 1px solid #e1d9f8; border-radius: 14px; padding: 15px; }
+}
+@media (max-width: 360px) {
+  .voice-actions { flex-direction: column; }
+}
+
+
+/* ================================================================
+   TASK 7 — ESTENSIONE MULTIPIATTAFORMA (non è il Task 8)
+   Le interazioni sono accessibili a tutte le larghezze. I contenuti
+   partono aperti su PC/tablet e progressivi su smartphone.
+   ================================================================ */
+
+/* I KPI secondari possono essere espansi/compressi su ogni schermo. */
+.details-toggle {
+  display: inline-flex;
+  width: auto;
+  margin: -8px 0 18px;
+  min-height: 40px;
+}
+#dashboard-metrics.metrics-collapsed .metric-card:nth-child(n+3) { display: none; }
+
+/* Storico, riepilogo e confronto sono sempre comandabili. */
+.collapse-toggle { display: inline-flex; padding: 8px 11px; min-height: 40px; }
+.gym-history.is-collapsed,
+.gym-summary-content.is-collapsed,
+.run-comparison-content.is-collapsed { display: none; }
+
+/* Scelta della vista della corsa anche su desktop e tablet. */
+.run-view-switch {
+  display: flex;
+  width: min(100%, 460px);
+  gap: 5px;
+  padding: 5px;
+  margin: 7px 0 11px;
+  background: #e8eff7;
+  border-radius: 12px;
+}
+.run-view-button {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+}
+.run-view-button.selected {
+  background: var(--white);
+  color: var(--blue);
+  box-shadow: 0 1px 5px #172e4c16;
+}
+.run-view-hint { display: block; color: var(--muted); font-size: 12px; margin: 0 0 13px; }
+.run-map-panel.is-hidden, .run-chart-panel.is-hidden { display: none !important; }
+
+/* Il pannello vocale è pienamente utilizzabile su PC e tablet. */
+@media (min-width: 721px) {
+  .voice-preview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .voice-preview-grid div:first-child { grid-column: auto; }
+  .voice-actions > .button { min-height: 42px; }
+}
+@media (max-width: 720px) {
+  .details-toggle { width: 100%; min-height: 44px; }
+  .run-view-switch { width: 100%; }
+  .voice-panel { padding: 15px; }
+}
+
+
+/* ================================================================
+   ESERCITAZIONE 3 — OPZIONI SERIE RESPONSIVE (HTA 2.2)
+   Desktop: 3 controlli visibili. Tablet: recupero visibile,
+   RPE/note espandibili. Smartphone: tutti espandibili.
+   I campi sono sempre nello stesso form e conservano i valori.
+   ================================================================ */
+#set-form .set-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.set-options { background: #f9faff; border: 1px solid #e3e8f3; border-radius: 13px; padding: 15px; margin-top: 15px; }
+.set-options-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 9px; margin-bottom: 13px; }
+.set-options-heading h3 { margin: 0; font-size: 13px; color: #273e5c; }
+.set-options-heading > span { font-size: 11px; color: #8092a5; }
+.set-options-fields { display: grid; grid-template-columns: minmax(160px, .85fr) minmax(0, 2fr); gap: 15px; align-items: start; }
+.set-advanced-fields { display: grid; grid-template-columns: minmax(135px, .85fr) minmax(0, 1.25fr); gap: 14px; }
+.set-options-fields > *, .set-advanced-fields > * { min-width: 0; }
+.set-options .form-label { margin-bottom: 6px; }
+.set-options select { min-height: 42px; }
+.set-options textarea { width: 100%; min-height: 76px; border: 1px solid #e4e9f1; background: #f5f7fa; border-radius: 10px; padding: 9px 12px; resize: vertical; color: var(--text); font: inherit; }
+.set-options textarea:focus { outline: 2px solid var(--blue); outline-offset: 2px; background: white; }
+.field-help { display: block; margin-top: 6px; font-size: 10px; line-height: 1.45; }
+.set-options-main-toggle, .set-options-advanced-toggle { display: none; }
+.options-chevron { margin-left: auto; font-size: 16px; }
+.set-actions { display: flex; gap: 12px; align-items: center; margin-top: 14px; }
+.set-actions > .button { min-height: 42px; }
+.set-exercise-details { display: block; white-space: normal; min-width: 0; }
+.set-exercise-details > strong { display: block; font-weight: 650; }
+.set-exercise-details > small { display: block; font-size: 10px; margin-top: 5px; color: var(--muted); overflow-wrap: anywhere; line-height: 1.45; }
+
+/* Tablet: recupero sempre visibile; RPE e note in un pannello apribile. */
+@media (min-width: 721px) and (max-width: 1100px) {
+  .set-options-fields { grid-template-columns: 1fr; gap: 10px; }
+  .set-options-advanced-toggle { display: flex; width: 100%; justify-content: space-between; min-height: 44px; }
+  .set-advanced-fields:not(.is-open) { display: none; }
+  .set-advanced-fields { margin-top: 11px; }
+}
+
+/* Smartphone: un solo pulsante apre tutti e tre i controlli. */
+@media (max-width: 720px) {
+  #set-form .set-grid { grid-template-columns: 1fr; }
+  .set-options { padding: 13px; }
+  .set-options-heading { flex-wrap: wrap; }
+  .set-options-main-toggle { display: flex; width: 100%; justify-content: space-between; align-items: center; min-height: 48px; padding: 11px 12px; white-space: normal; text-align: left; }
+  .set-options-fields { grid-template-columns: 1fr; gap: 13px; margin-top: 12px; }
+  .set-options-fields:not(.is-open) { display: none; }
+  .set-options-advanced-toggle { display: none; }
+  .set-advanced-fields { display: grid; grid-template-columns: 1fr; gap: 13px; }
+  #set-form .set-options textarea { min-height: 92px; font-size: 16px; }
+  .set-actions { flex-direction: column; align-items: stretch; }
+  .set-actions > .button { width: 100%; min-height: 48px; }
+}

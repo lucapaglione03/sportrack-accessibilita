@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SporTrack - Allenamento in palestra</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="palestra">
+  <div class="layout">
+    <!-- MENU PRINCIPALE -->
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html#dashboard" class="logo"><span class="logo-icon">⌁</span> <span class="logo-text">SporTrack</span></a>
+      <p class="menu-label">WORKSPACE</p>
+      <nav class="menu" aria-label="Sezioni dell'applicazione">
+        <a class="menu-link" href="index.html#dashboard" aria-label="Dashboard" title="Dashboard"><span>▣</span> <span class="nav-text">Dashboard</span></a>
+        <a class="menu-link" href="corsa.html" aria-label="Corsa" title="Corsa"><span>♧</span> <span class="nav-text">Corsa</span></a>
+        <a class="menu-link active" href="palestra.html" aria-label="Palestra" title="Palestra"><span>✚</span> <span class="nav-text">Palestra</span></a>
+        <a class="menu-link" href="index.html#escursioni" aria-label="Escursioni" title="Escursioni"><span>△</span> <span class="nav-text">Escursioni</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="profile"><span class="avatar">MR</span><div><strong>Mario Rossi</strong><small>Profilo dimostrativo</small></div></div><small class="side-note">Università di Pisa</small></div>
+    </aside>
+
+    <button id="nav-backdrop" class="nav-backdrop" type="button" aria-label="Chiudi il menu di navigazione" tabindex="-1"></button>
+    <div class="content">
+      <header class="topbar">
+        <div class="top-left"><button class="mobile-toggle" type="button" id="menu-button" aria-label="Apri menu" aria-expanded="false" aria-controls="sidebar">☰</button><span>SPORTRACK / PALESTRA</span></div>
+        <div class="top-profile"><span class="avatar">MR</span><strong>Mario Rossi</strong></div>
+      </header>
+
+      <main>
+        <div class="heading-with-button"><div class="page-heading"><h1>Registra un allenamento</h1><p>Compila le serie senza interrompere il ritmo della tua sessione.</p></div><span id="session-state" class="badge purple-badge">Sessione da avviare</span></div>
+
+        <section class="card routine-card">
+          <div class="routine-info"><span class="activity-circle purple-bg">✚</span><div><span class="overline">ROUTINE SELEZIONATA</span><h2 id="routine-name">Full body A</h2><p id="routine-description">6 esercizi · 18 serie previste · circa 55 minuti</p></div></div>
+          <div class="routine-controls"><label class="sr-only" for="routine">Routine</label><select id="routine"><option value="full">Full body A</option><option value="upper">Parte alta</option><option value="legs">Gambe e core</option></select><button type="button" id="start-workout" class="button button-purple">▶ Avvia sessione</button></div>
+        </section>
+
+        <div class="gym-grid">
+          <div>
+            <section class="card card-padding">
+              <div class="card-heading"><h2>Registra una serie</h2><span class="small-pill" id="exercise-label">ESERCIZIO 1 DI 6</span></div>
+              <!-- HTA 2.2: il modulo comprende anche recupero, intensità e note.
+                   Desktop: tutto visibile; Tablet: RPE/note in tendina;
+                   Smartphone: tutti e tre in un pannello espandibile. -->
+              <form id="set-form" novalidate>
+                <label class="form-label" for="exercise">ESERCIZIO</label>
+                <select id="exercise" required disabled>
+                  <option>Panca piana (manubri)</option><option>Lat machine</option><option>Squat</option><option>Shoulder press</option><option>Curl bicipiti</option><option>Pushdown tricipiti</option>
+                </select>
+                <div class="set-grid">
+                  <div><label class="form-label" for="weight">PESO (KG) <span aria-hidden="true">*</span></label><input id="weight" type="number" min="0" step="0.5" placeholder="Es. 26" disabled required><small class="input-error" id="weight-error"></small></div>
+                  <div><label class="form-label" for="reps">RIPETIZIONI <span aria-hidden="true">*</span></label><input id="reps" type="number" min="1" step="1" placeholder="Es. 8" disabled required><small class="input-error" id="reps-error"></small></div>
+                </div>
+
+                <section class="set-options" aria-labelledby="set-options-heading">
+                  <div class="set-options-heading">
+                    <h3 id="set-options-heading">Dettagli della serie</h3>
+                    <span>Facoltativi · personali</span>
+                  </div>
+                  <!-- Pulsante presente solo nell'interfaccia smartphone. -->
+                  <button class="button button-outline set-options-main-toggle" id="toggle-series-options" type="button"
+                          aria-expanded="false" aria-controls="series-options-fields">Opzioni serie: recupero, intensità e note <span class="options-chevron" aria-hidden="true">▾</span></button>
+                  <div class="set-options-fields" id="series-options-fields">
+                    <div class="set-recovery-field">
+                      <label class="form-label" for="series-recovery">TEMPO DI RECUPERO</label>
+                      <select id="series-recovery" aria-describedby="recovery-help">
+                        <option value="60">60 secondi</option>
+                        <option value="90" selected>90 secondi</option>
+                        <option value="120">120 secondi</option>
+                      </select>
+                      <small class="field-help" id="recovery-help">Durata del timer dopo una nuova serie.</small>
+                    </div>
+                    <div class="set-advanced-group">
+                      <!-- Pulsante presente solo nel layout tablet. -->
+                      <button class="button button-outline set-options-advanced-toggle" id="toggle-series-advanced" type="button"
+                              aria-expanded="false" aria-controls="series-advanced-fields">Intensità e note <span class="options-chevron" aria-hidden="true">▾</span></button>
+                      <div class="set-advanced-fields" id="series-advanced-fields">
+                        <div>
+                          <label class="form-label" for="series-rpe">INTENSITÀ PERCEPITA (RPE)</label>
+                          <select id="series-rpe" aria-describedby="rpe-help">
+                            <option value="">Non indicata</option>
+                            <option value="1">1 — Minima</option>
+                            <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                            <option value="5">5 — Moderata</option>
+                            <option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                            <option value="10">10 — Massima</option>
+                          </select>
+                          <small class="field-help" id="rpe-help">Da 1 (molto facile) a 10 (massimo sforzo).</small>
+                        </div>
+                        <div>
+                          <label class="form-label" for="series-notes">NOTE SULLA SERIE</label>
+                          <textarea id="series-notes" rows="2" maxlength="180" placeholder="Es. Ultime ripetizioni impegnative"></textarea>
+                          <small class="field-help">Annotazioni facoltative (max 180 caratteri).</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <div class="set-actions">
+                  <button class="button button-purple" id="add-set" type="submit" disabled>✓ Completa serie</button>
+                  <button class="text-button" type="button" id="cancel-edit" hidden>Annulla modifica</button>
+                </div>
+
+              <!--Dettatura disponibile su PC, tablet e smartphone-->
+              <section class="voice-panel" id="voice-panel" aria-labelledby="voice-heading">
+                <div class="voice-heading">
+                  <span class="voice-symbol" aria-hidden="true">🎙</span>
+                  <div>
+                    <h3 id="voice-heading">Registrazione vocale rapida</h3>
+                    <p>Detta i valori, controllali e conferma.</p>
+                  </div>
+                </div>
+                <p class="voice-example">Esempio: <em>«26 chili, 8 ripetizioni»</em> oppure <em>«Panca piana, 26 chili, 8 ripetizioni»</em>.</p>
+                <div class="voice-actions">
+                  <button type="button" class="button button-voice" id="voice-start" disabled aria-describedby="voice-status">🎙 Detta serie</button>
+                  <button type="button" class="button button-outline" id="voice-cancel" disabled>Annulla</button>
+                </div>
+                <p id="voice-status" class="voice-status" role="status" aria-live="polite">Avvia una sessione per utilizzare la dettatura.</p>
+                <div id="voice-preview" class="voice-preview" hidden>
+                  <p class="voice-transcript"><strong>Testo riconosciuto:</strong> <span id="voice-transcript"></span></p>
+                  <dl class="voice-preview-grid">
+                    <div><dt>Esercizio</dt><dd id="voice-exercise">—</dd></div>
+                    <div><dt>Peso</dt><dd id="voice-weight">—</dd></div>
+                    <div><dt>Ripetizioni</dt><dd id="voice-reps">—</dd></div>
+                  </dl>
+                  <button type="button" class="button button-purple voice-confirm" id="voice-confirm">✓ Conferma i dati nel form</button>
+                  <p class="voice-note">Dopo la conferma, premi «Completa serie» per registrarla.</p>
+                </div>
+                <label class="voice-feedback-option" for="voice-feedback">
+                  <input type="checkbox" id="voice-feedback">
+                  <span>Leggi ad alta voce la conferma delle serie</span>
+                </label>
+              </section>
+              </form>
+
+              <div class="table-heading">
+                <h3>Serie registrate <span class="small-pill" id="sets-counter">0 SERIE</span></h3>
+                <button id="toggle-gym-history" class="collapse-toggle button button-outline" type="button" aria-controls="gym-history" aria-expanded="false">Mostra serie</button>
+              </div>
+              <div class="gym-history" id="gym-history">
+              <div class="table-wrap"><table class="sets-table"><thead><tr><th>SERIE</th><th>ESERCIZIO</th><th>PESO</th><th>RIP.</th><th>STATO</th><th>AZIONE</th></tr></thead><tbody id="sets-table"><tr id="empty-row"><td colspan="6" class="empty">Avvia una sessione e registra la prima serie.</td></tr></tbody></table></div>
+              <button class="button button-outline" id="new-set" type="button" disabled>＋ Aggiungi una serie</button>
+              </div>
+            </section>
+          </div>
+
+          <div class="gym-side">
+            <section class="card card-padding timer-card"><h2>Recupero</h2><p class="intro">Timer tra le serie</p><div class="timer-circle"><strong id="timer-display">01:30</strong><small>minuti : secondi</small></div><div class="timer-controls"><button type="button" id="timer-toggle" class="button button-outline">▶ Avvia</button><button type="button" id="timer-reset" class="button button-outline">↻ Reimposta</button></div></section>
+            <section class="card card-padding gym-summary-panel"><div class="collapsible-heading"><h2>Riepilogo sessione</h2><button class="collapse-toggle button button-outline" type="button" id="toggle-gym-summary" aria-expanded="false" aria-controls="gym-summary-content">Mostra dati</button></div><div id="gym-summary-content" class="gym-summary-content"><div class="summary-row"><span>Serie completate</span><strong id="summary-sets">0 / 18</strong></div><div class="summary-row"><span>Tempo trascorso</span><strong id="summary-time">0 min</strong></div><div class="summary-row"><span>Volume registrato</span><strong id="summary-volume">0 kg</strong></div><div class="summary-row"><span>RPE medio</span><strong id="summary-rpe">—</strong></div></div></section>
+          </div>
+        </div>
+
+        <div class="save-strip"><p id="workout-message" aria-live="polite">Le modifiche vengono conservate durante questa sessione.</p><div><button type="button" class="button button-outline" id="preview-workout">Vedi riepilogo</button><button type="button" class="button button-purple" id="save-workout" disabled>▣ Salva allenamento</button></div></div>
+
+        <!-- Riepilogo sessione di allenamento -->
+        <section id="final-summary" class="card card-padding final-summary" hidden><div class="card-heading"><h2>Riepilogo finale dell'allenamento</h2><button id="close-summary" class="text-button" type="button">Chiudi</button></div><p id="final-text"></p></section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

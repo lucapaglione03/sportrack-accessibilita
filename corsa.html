@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SporTrack - Analisi della corsa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="corsa">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html#dashboard" class="logo"><span class="logo-icon">⌁</span> <span class="logo-text">SporTrack</span></a>
+      <p class="menu-label">WORKSPACE</p>
+      <nav class="menu" aria-label="Sezioni dell'applicazione">
+        <a class="menu-link" href="index.html#dashboard" aria-label="Dashboard" title="Dashboard"><span>▣</span> <span class="nav-text">Dashboard</span></a>
+        <a class="menu-link active" href="corsa.html" aria-current="page" aria-label="Corsa" title="Corsa"><span>♧</span> <span class="nav-text">Corsa</span></a>
+        <a class="menu-link" href="palestra.html" aria-label="Palestra" title="Palestra"><span>✚</span> <span class="nav-text">Palestra</span></a>
+        <a class="menu-link" href="index.html#escursioni" aria-label="Escursioni" title="Escursioni"><span>△</span> <span class="nav-text">Escursioni</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="profile"><span class="avatar">MR</span><div><strong>Mario Rossi</strong><small>Profilo utente</small></div></div>
+        <small class="side-note">Università di Pisa</small>
+      </div>
+    </aside>
+
+    <button id="nav-backdrop" class="nav-backdrop" type="button" aria-label="Chiudi il menu di navigazione" tabindex="-1"></button>
+    <div class="content">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="mobile-toggle" id="menu-button" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+          <span id="breadcrumb">SPORTRACK / CORSA</span>
+        </div>
+        <div class="top-profile"><span class="avatar">MR</span><strong>Mario Rossi</strong></div>
+      </header>
+
+      <main>
+        <!-- SEZIONE CORSA -->
+        <section class="page visible" id="corsa">
+          <div class="heading-with-button">
+            <div class="page-heading"><h1>Analisi dell'ultima corsa</h1><p>Esamina la prestazione, esplora il percorso e confronta i progressi.</p></div>
+            <label class="button button-outline" for="gpx-file">↻ Importa GPX</label>
+            <input type="file" id="gpx-file" accept=".gpx,application/gpx+xml,application/xml,text/xml" hidden>
+          </div>
+          <p class="status-note" id="gpx-message" aria-live="polite">Visualizzazione di una corsa tramite un file GPX, analisi KPI, confronto progressi e nuovi obiettivi.</p>
+          <div class="statistics run-stats">
+            <article class="card metric-card"><div class="metric-title">DISTANZA <span class="metric-dot blue"></span></div><strong id="run-distance">8,42 km</strong></article>
+            <article class="card metric-card"><div class="metric-title">DURATA <span class="metric-dot purple"></span></div><strong id="run-duration">44:18</strong></article>
+            <article class="card metric-card"><div class="metric-title">PASSO MEDIO <span class="metric-dot teal"></span></div><strong id="run-pace">5'16"/km</strong></article>
+            <article class="card metric-card"><div class="metric-title">DISLIVELLO <span class="metric-dot green"></span></div><strong id="run-climb">82 m</strong></article>
+          </div>
+          <!-- Task HTA 1.3: tutte le viste sono selezionabili su ogni piattaforma. -->
+          <div class="run-view-switch" role="group" aria-label="Scegli la vista della corsa">
+            <button type="button" class="run-view-button" data-run-view="map" aria-pressed="false" aria-controls="run-map-panel">Mappa</button>
+            <button type="button" class="run-view-button" data-run-view="chart" aria-pressed="false" aria-controls="run-chart-panel">Grafico</button>
+            <button type="button" class="run-view-button selected" data-run-view="both" aria-pressed="true" aria-controls="run-map-panel run-chart-panel">Entrambe</button>
+          </div>
+          <p class="run-view-hint" id="run-point-status" aria-live="polite">Seleziona un punto del grafico per evidenziarlo sulla mappa. Puoi scegliere una vista o entrambe.</p>
+          <div class="run-grid">
+            <article class="card card-padding run-map-panel" id="run-map-panel"><div class="card-heading"><h2>Percorso GPS</h2><span class="small-pill">MAPPA ILLUSTRATIVA</span></div>
+              <div class="map city-map">
+                <span class="map-label top-label">PISA · ARGINI ARNO</span>
+                <svg viewBox="0 0 520 285" role="img" aria-label="Tracciato di corsa illustrativo sulla mappa">
+                  <path class="water" d="M-20 204 Q130 166 224 197 T540 176" />
+                  <g class="roads"><path d="M0 42H520M0 90H520M0 145H520M0 230H520M54 0V285M137 0V285M216 0V285M300 0V285M395 0V285M480 0V285"/><path d="M0 118L520 260M90 0L330 285M220 0L490 285"/></g>
+                  <polyline id="gps-line" points="68,212 101,155 163,188 210,118 261,146 307,73 386,105 420,67 472,160 376,194 305,160 227,226 130,234 68,212" fill="none" stroke="#328fe0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle id="map-marker" cx="305" cy="160" r="9" fill="#14a4be" stroke="white" stroke-width="4"/>
+                </svg>
+                <span class="map-label bottom-label">Percorso esemplificativo</span>
+              </div>
+            </article>
+            <article class="card card-padding run-chart-panel" id="run-chart-panel"><div class="card-heading"><h2>Ritmo della corsa</h2><span class="small-pill">PASSO / KM</span></div>
+              <p class="intro">Seleziona un punto per evidenziare la posizione sulla mappa.</p>
+              <div class="pace-chart"><svg viewBox="0 0 470 240" role="img" aria-label="Grafico dimostrativo del passo di corsa">
+                  <g class="chart-grid"><path d="M28 34H445M28 90H445M28 146H445M28 202H445"/></g>
+                  <polyline points="28,145 55,155 82,110 109,133 136,128 163,166 190,120 217,93 244,100 271,66 298,112 325,72 352,106 379,146 406,110 445,134" fill="none" stroke="#328fe0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line id="pace-cursor" x1="244" x2="244" y1="18" y2="210" stroke="#14a4be" stroke-dasharray="4 5" stroke-width="2"/>
+                  <text x="30" y="230" class="axis-text">0 km</text><text x="225" y="230" class="axis-text">4 km</text><text x="410" y="230" class="axis-text">8 km</text>
+                </svg></div>
+              <div class="point-buttons"><button class="point-button" type="button" data-pace-x="109" data-map-x="163" data-map-y="188">Km 2</button><button class="point-button selected" type="button" data-pace-x="244" data-map-x="305" data-map-y="160">Km 4</button><button class="point-button" type="button" data-pace-x="352" data-map-x="420" data-map-y="67">Km 6</button></div>
+            </article>
+            <article class="card card-padding run-compare-panel"><div class="collapsible-heading"><h2>Confronta i progressi</h2><button id="toggle-run-comparison" type="button" class="collapse-toggle button button-outline" aria-expanded="false" aria-controls="run-comparison-content">Mostra confronto</button></div><div id="run-comparison-content" class="run-comparison-content"><p class="intro">Confronta i tuoi progressi con le corse precedenti</p><div class="compare-grid"><div><span>CORSA ATTUALE</span><strong>8,42 km</strong></div><div><span>CORSA PRECEDENTE</span><strong>8,10 km</strong></div><div><span>VARIAZIONE</span><strong class="green-text">+ 0,32 km</strong></div></div></div></article>
+            <article class="card card-padding"><h2>Obiettivo prossimo allenamento</h2><p class="intro">Registra un obiettivo personale per la prossima corsa.</p><label class="form-label" for="goal">Il tuo obiettivo</label><div class="inline-form"><input id="goal" type="text" maxlength="100" value="Migliorare il passo medio sui 10 km"><button class="button button-primary" type="button" id="save-goal">Salva obiettivo</button></div><p id="goal-message" class="small-success" aria-live="polite"></p></article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</body>
+</html>
